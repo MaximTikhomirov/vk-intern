@@ -20,12 +20,18 @@ test.describe('Uchi.ru widget ', () => {
     await expect(widgetPage.getWidgetBody()).toBeVisible()
   });
 
+  test('correct title of main widget page', async ({page}) => {
+    await widgetPage.openWidget();
+
+    expect(await widgetPage.getTitle()).toEqual('База знаний Учи.ру');
+  });
+
   test('has correct title', async ({ page }) => {
     await widgetPage.openWidget();
 
     const articles = await widgetPage.getPopularArticles();
 
-    await articles[0].click();
+    await articles.first().click();
 
     await widgetPage.clickWriteToUs();
 
